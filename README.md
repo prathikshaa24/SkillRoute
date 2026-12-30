@@ -2,7 +2,7 @@
 
 SkillRoute is a full-stack web application designed to streamline skill-based employee and project allocation. It provides an interface for users and administrators to manage skills, view project requirements, and facilitate project matching.
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 **Frontend**
 - Angular 20
@@ -15,7 +15,7 @@ SkillRoute is a full-stack web application designed to streamline skill-based em
 - Maven
 - Apache POI (Excel processing)
 
-## 📁 Project Structure
+## Project Structure
 
 ```text
 SkillRoute/
@@ -25,7 +25,7 @@ SkillRoute/
 └── README.md
 ```
 
-## ⚙️ Prerequisites
+##  Prerequisites
 
 Make sure you have the following installed:
 
@@ -33,7 +33,7 @@ Make sure you have the following installed:
 - Node.js and npm (compatible with Angular 20)
 - Git
 
-## 🚀 Running the Application
+##  Running the Application
 
 The frontend and backend must run simultaneously in two separate terminals.
 
@@ -66,7 +66,7 @@ The frontend will be available at:
 
 > `npm install` is required for the initial setup or whenever dependencies change. Subsequent runs can use `npm start` directly.
 
-## 📊 Data Files
+## Data Files
 
 The application uses Excel workbooks for login, employee profile, and project data.
 
