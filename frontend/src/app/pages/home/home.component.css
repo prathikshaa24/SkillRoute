@@ -1,0 +1,92 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: linear-gradient(to bottom right, #edf4fb, #cddff5); /* Soft misty blend */
+  font-family: 'Segoe UI', sans-serif;
+  padding: 0;
+  color: #2c3e50;
+}
+
+body {
+ margin: 0; 
+background: linear-gradient(to bottom right, #c1d9f0, #87aee2);
+
+
+font-family: 'Segoe UI', sans-serif; 
+}
+
+
+.home-container {
+  text-align: center;
+  padding: 4rem 2rem;
+  font-family: 'Segoe UI', sans-serif;
+  color: #2e3a59;
+}
+
+.branding {
+  margin-bottom: 1rem;
+}
+
+.logo {
+  height: 80px;
+  display: block;
+  margin: 0 auto 0.5rem auto;
+}
+
+.tagline {
+  font-size: 1.2rem;
+  color: #6a0dad;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin-bottom: 1.5rem;
+}
+
+.roles {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 3rem;
+  margin-top: 2rem;
+}
+
+.card {
+  width: 200px;
+  padding: 1.5rem;
+  background: #f0f4f8;
+  border-radius: 12px;
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+color: inherit;
+
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.card-icon {
+  height: 80px;
+  width: auto;
+  display: block;
+  margin: 0 auto 1rem auto;
+}
+
+.card h3 {
+  margin: 0;
+  color: #005aab;
+}
+
+.footer {
+  text-align: center;
+  padding: 15px 0;
+  font-size: 14px;
+  color: #555;
+  text-align: center;
+ 
+  font-family: 'Segoe UI', sans-serif;
+ 
+}
+

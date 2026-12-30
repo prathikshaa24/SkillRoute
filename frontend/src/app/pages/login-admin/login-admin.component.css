@@ -1,0 +1,148 @@
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(to right, #e0eafc, #cfdef3);
+  font-family: 'Segoe UI', sans-serif;
+  padding: 2rem;
+}
+
+.login-container {
+  background: #ffffffcc;
+  padding: 3rem 2.5rem;
+  border-radius: 16px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+  text-align: center;
+  max-width: 400px;
+  width: 100%;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(2px);
+  z-index: -1;
+}
+
+
+.user-icon-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.user-icon {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+
+h2 {
+  margin-bottom: 1.5rem;
+  color: #333;
+}
+
+mat-form-field {
+  width: 100%;
+  display: block;
+  margin-bottom: 1.25rem;
+}
+
+button {
+  width: 100%;
+  padding: 0.6rem;
+  background-color: #0074d9;
+  color: white !important;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+
+button:hover:not(:disabled) {
+  background-color: #005aab;
+}
+
+button[mat-raised-button]:disabled {
+  background-color: #9bbfff !important;
+}
+
+.error-msg {
+  color: #d32f2f;
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+
+
+
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: all 0.2s ease-in-out;
+}
+
+.login-navbar {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 1.20rem;
+  padding: 0.75rem 2rem;
+  background: linear-gradient(to right, #3a0ca3, #7209b7);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+    font-weight: 800;
+  font-size: 1.2rem;
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem; /* Gives space between logo and link */
+}
+
+.logo {
+  height: 40px;
+  object-fit: contain;
+}
+
+.login-navbar a {
+  text-decoration: none;
+  color: #f0e6ff;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 4px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.login-navbar a:hover,
+.login-navbar a.active {
+  background-color: #ffffff22;
+  color: #ffffff;
+}
+
+.login-container {
+  margin-top: 90px; /* To avoid navbar overlap */
+}
+
+
+
+

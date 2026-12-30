@@ -1,0 +1,103 @@
+<div class="techbee-dashboard">
+
+  <!-- 🟣 Navigation Bar -->
+  <nav class="navbar">
+    <div class="navbar-left">
+      <img src="/logo.png" alt="SkillRoute Logo" class="logo" />
+      <a routerLink="/home" routerLinkActive="active">Home</a>
+    </div>
+
+    <div class="navbar-right">
+      <a (click)="logout()">Logout</a>
+      <img src="/profile.png" alt="User Avatar" class="user-avatar" />
+    </div>
+  </nav>
+
+  <!-- 👤 Profile Summary -->
+  <section class="profile-card">
+    <h2>Hello, {{ user.name }}!</h2>
+    <p class="email">{{ user.email }}</p>
+
+    <div class="profile-details">
+      <p><strong>Experience:</strong> {{ user.experience }} years</p>
+      <p><strong>Status:</strong> 
+        <span class="status" [ngClass]="{ 
+          'active': user.status === 'Active',
+          'bench': user.status === 'Bench'
+        }">
+          {{ user.status }}
+        </span>
+      </p>
+    </div>
+
+    <!-- 🎯 Skills -->
+    <div class="skills-section">
+      <h3>Your Skills</h3>
+      <div class="skills">
+        <span class="skill-badge" *ngFor="let skill of user.skills">
+          {{ skill }}
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⚙️ Skill Action Buttons -->
+  <div class="skill-actions">
+    <button class="action-button" (click)="addSkill()">
+  <mat-icon class="icon">add</mat-icon> Add Skill
+</button>
+
+<button class="action-button" (click)="deleteSkill()">
+  <mat-icon class="icon">remove</mat-icon> Delete Skill
+</button>
+
+
+
+  </div>
+
+  <div style="text-align: center; margin-top: 20px;">
+  <button class="project-button" (click)="loadProjectInfo()">
+    Project Details
+  </button>
+</div>
+
+  <!-- 📋 Project Info Box -->
+<section class="project-card">
+  <h3>Project Details</h3>
+
+  <!-- 👷 Active Assignment -->
+  <div *ngIf="user?.status === 'Active'; else benchView">
+    <ng-container *ngFor="let project of user?.enrichedProjects">
+      <p><strong>Project ID:</strong> {{ project.code }}</p>
+      <p><strong>Description:</strong> {{ project.name }}</p>
+      <p><strong>Category:</strong> {{ project.category }}</p>
+      <p><strong>SPOC:</strong> {{ project.spocName }} ({{ project.spocEmail }})</p>
+    </ng-container>
+  </div>
+
+  <!-- 🧠 Bench Suggestions -->
+  <ng-template #benchView>
+  <div *ngIf="user?.enrichedProjects && user.enrichedProjects.length === 0">
+    <p class="skill-up-message">🧪 Skill up! Learn and upgrade your skills to land your dream role.</p>
+  </div>
+
+  <div *ngIf="user?.enrichedProjects && user.enrichedProjects.length > 0">
+    <div class="bench-project" *ngFor="let project of user.enrichedProjects">
+      <p><strong>Project Code:</strong> {{ project.code }}</p>
+      <p><strong>Category:</strong> {{ project.category }}</p>
+      <p><strong>SPOC:</strong> {{ project.spocName }} ({{ project.spocEmail }})</p>
+      <p><strong>Skills Required:</strong> {{ project.requiredSkills.join(', ') }}</p>
+      <p><strong>Experience Required:</strong> {{ project.experienceRequired }} years</p>
+      <p><strong>Availability:</strong> {{ project.availability }}</p>
+      <p><strong>Vacancies:</strong> {{ project.vacancies }}</p>
+      <hr />
+    </div>
+  </div>
+</ng-template>
+
+</section>
+
+
+
+
+</div>

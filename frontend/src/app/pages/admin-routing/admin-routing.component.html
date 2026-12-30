@@ -1,0 +1,134 @@
+<div class="admin-routing">
+  <!-- 🚀 Navbar -->
+  <nav class="navbar">
+    <div class="navbar-left">
+      <img src="/logo.png" alt="SkillRoute Logo" class="logo" />
+      <a routerLink="/home" routerLinkActive="active">Home</a>
+    </div>
+    <div class="navbar-center">
+      <a routerLink="/admin-dashboard" routerLinkActive="active">Dashboard</a>
+      <a routerLink="/admin-routing" (click)="loadDefaultView()" routerLinkActive="active">Talentboard</a>
+    </div>
+    <div class="navbar-right">
+      <a routerLink="/login-admin">Logout</a>
+      <div class="admin-avatar-wrapper">
+      <img src="/admin-icon.png" alt="Admin Icon" class="admin-avatar" />
+      </div>
+    </div>
+  </nav>
+
+  <!-- 🐝 Matchboard -->
+  <div class="matchboard-container">
+    <!-- 🎯 Honeycomb Action Buttons -->
+    <div class="hive-vertical">
+      <button class="hex-button techhive" (click)="showTechHive()">TechHive</button>
+      <button class="hex-button buzzing" (click)="showBuzzingBees()">Buzzing Bees</button>
+      <button class="hex-button projects" (click)="showOpenProjects()">Projects</button>
+    </div>
+
+    <!-- 📊 TechBee Views -->
+    <div class="table-section" *ngIf="viewMode !== 'open'">
+      <div class="table-wrapper">
+        <table class="matchboard-table" *ngIf="techbeeList.length > 0; else noTechbeeData">
+          <thead>
+            <tr *ngIf="viewMode === 'default'">
+              <th>Emp ID</th><th>Name</th><th>Email</th><th>Status</th>
+            </tr>
+            <tr *ngIf="viewMode === 'bench'">
+              <th>Emp ID</th><th>Name</th><th>Email</th><th>Skills</th><th>Matched Projects</th>
+            </tr>
+            <tr *ngIf="viewMode === 'active'">
+              <th>Emp ID</th><th>Name</th><th>Email</th><th>Project ID</th><th>Description</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let user of techbeeList">
+              <td>{{ user.employeeID }}</td>
+              <td>{{ user.name }}</td>
+              <td>{{ user.email }}</td>
+
+              <td *ngIf="viewMode === 'default'">
+                <span [ngClass]="{
+                  'badge-active': user.status === 'Active',
+                  'badge-bench': user.status === 'Bench'
+                }">{{ user.status }}</span>
+              </td>
+
+              <td *ngIf="viewMode === 'bench'">
+                <span *ngIf="user.skills?.length; else noSkills">
+                  <span *ngFor="let skill of user.skills; let isLast = last">
+                    {{ skill }}<span *ngIf="!isLast">, </span>
+                  </span>
+                </span>
+                <ng-template #noSkills><em>—</em></ng-template>
+              </td>
+
+              <td *ngIf="viewMode === 'bench'">
+                <span *ngIf="user.matchedProjects?.length; else noMatch">
+                  <span *ngFor="let project of user.matchedProjects; let isLast = last">
+                    {{ project }}<span *ngIf="!isLast">, </span>
+                  </span>
+                </span>
+                <ng-template #noMatch><em>—</em></ng-template>
+              </td>
+
+              <td *ngIf="viewMode === 'active'">{{ user.projectID || '—' }}</td>
+              <td *ngIf="viewMode === 'active'">{{ user.description || '—' }}</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <ng-template #noTechbeeData>
+          <div class="no-data-message">
+            <p>No TechBees to display.</p>
+          </div>
+        </ng-template>
+
+        <!-- ⬇️ Centered Download Button for TechBee Views -->
+        <div class="download-wrapper">
+          <button class="download-button" (click)="downloadData()">Download</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 🌟 Open Projects View -->
+    <div class="table-section" *ngIf="viewMode === 'open' && openProjects.length > 0">
+      <div class="table-wrapper">
+        <table class="matchboard-table">
+          <thead>
+            <tr>
+              <th>Project Code</th>
+              <th>Project Name</th>
+              <th>Category</th>
+              <th>SPOC</th>
+              <th>Vacancies</th>
+              <th>Required Skills</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let proj of openProjects">
+              <td>{{ proj.code }}</td>
+              <td>{{ proj.name }}</td>
+              <td>{{ proj.category }}</td>
+              <td>{{ proj.spocName }}</td>
+              <td>{{ proj.vacancies }}</td>
+              <td>
+                <span *ngIf="proj.requiredSkills?.length">
+                  <span *ngFor="let skill of proj.requiredSkills; let isLast = last">
+                    {{ skill }}<span *ngIf="!isLast">, </span>
+                  </span>
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- ⬇️ Centered Download Button for Open Projects -->
+        <div class="download-wrapper">
+          <button class="download-button" (click)="downloadData()">Download</button>
+        </div>
+      </div>
+    </div>
+  </div> <!-- ✅ closes matchboard-container -->
+</div>

@@ -1,0 +1,60 @@
+<div class="admin-dashboard">
+  <!-- 🚀 Updated Admin Navbar -->
+  <nav class="navbar">
+    <div class="navbar-left">
+      <img src="/logo.png" alt="SkillRoute Logo" class="logo" />
+      <a routerLink="/home" routerLinkActive="active">Home</a>
+    </div>
+    <div class="navbar-center">
+      <a routerLink="/admin-dashboard" routerLinkActive="active">Dashboard</a>
+      <a routerLink="/admin-routing" routerLinkActive="active">Talentboard</a>
+    </div>
+    <div class="navbar-right">
+      <a routerLink="/login-admin">Logout</a>
+      <div class="admin-avatar-wrapper">
+        <img src="/admin-icon.png" alt="Admin Icon" class="admin-avatar" />
+      </div>
+    </div>
+  </nav>
+
+  <!-- 💼 Dashboard Body -->
+  <div class="dashboard-wrapper">
+    <header class="dashboard-header">
+      <h1>Welcome, Admin!</h1>
+      <p class="dashboard-subtitle">Manage TechBees and oversee project progress</p>
+    </header>
+
+    <!-- 🎯 Summary Cards -->
+    <section class="dashboard-grid">
+      <div class="dashboard-card">
+        <h3>Total TechBees</h3>
+        <p class="stat">{{ totalTechBees }}</p>
+      </div>
+      <div class="dashboard-card">
+        <h3>Techbees in Project</h3>
+        <p class="stat">{{ techbeesInProject }}</p>
+      </div>
+      <div class="dashboard-card">
+        <h3>Techbees in Bench</h3>
+        <p class="stat">{{ techbeesInBench }}</p>
+      </div>
+    </section>
+
+    <!-- 🟣 Bench Donut Chart -->
+    <!-- 🚇 Bench Progress Tube -->
+<div class="bench-bar-container">
+  <h3 class="tube-title">TechBees on Bench</h3>
+  <div class="tube-wrapper">
+    <div class="tube-fill" [style.width.%]="benchPercentage">
+      <span class="tube-label">{{ techbeesInBench }} in Bench</span>
+    </div>
+  </div>
+</div>
+
+
+    <!-- 📦 Static Report Block -->
+    <section class="stat-report">
+      <p>Projects Available: <strong>{{ openProjects.length }}</strong></p>
+    </section>
+  </div>
+</div>

@@ -1,0 +1,57 @@
+
+# =====================================
+# COLLEGE REPORTS
+# =====================================
+report/
+
+# =====================================
+# ANGULAR FRONTEND
+# =====================================
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/coverage/
+frontend/tmp/
+frontend/out-tsc/
+
+# =====================================
+# SPRING BOOT BACKEND
+# =====================================
+backend/target/
+backend/build/
+
+# =====================================
+# IDE FILES
+# =====================================
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+*.sublime-workspace
+
+# =====================================
+# ENVIRONMENT & SECRETS
+# =====================================
+.env
+.env.*
+!.env.example
+application-local.properties
+*.pem
+*.key
+
+# =====================================
+# SYSTEM FILES
+# =====================================
+.DS_Store
+**/.DS_Store
+Thumbs.db
+*.log
+
+# Excel files - exclude all workbooks
+*.xlsx
+*.xls
+*.xlsm
+*.csv
+# Project documentation and poster
+SkillRoute_Poster.pptx

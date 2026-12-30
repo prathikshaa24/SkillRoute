@@ -1,0 +1,260 @@
+@media (min-width: 1200px) {
+  .table-container {
+    width: 80%;
+  }
+}
+
+@media (max-width: 768px) {
+  .action-panel {
+    flex-direction: row;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .hex-button {
+    min-width: 140px;
+    font-size: 0.9rem;
+    height: 60px;
+  }
+}
+
+
+:host {
+  display: block;
+  min-height: 100vh;
+  background: linear-gradient(to bottom right, #f2f7fc, #dce9ff);
+  font-family: 'Segoe UI', sans-serif;
+  color: #2c3e50;
+}
+
+/* 🔷 Navbar */
+
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(to right, #3a0ca3, #7209b7);
+  padding: 0.75rem 2rem;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+
+.navbar-left,
+.navbar-center,
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.logo {
+  height: 40px;
+  margin-right: 0.5rem;
+}
+
+a {
+  text-decoration: none;
+  color: #f0e6ff;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 4px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+a:hover,
+a.active {
+  background-color: #ffffff22;
+  color: #ffffff;
+}
+
+.admin-avatar {
+  height: 38px;
+  width: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: white;
+  border: 2px solid #fff;
+}
+
+/* 🐝 Matchboard Layout */
+.matchboard-container {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3rem;
+  padding: 2rem;
+  flex-wrap: wrap;
+}
+
+.table-section {
+  flex: 1;
+  min-width: 600px;
+}
+
+.table-wrapper {
+  max-width: 90%;
+  margin: 2rem auto;
+  background: #fff;
+  padding: 1.5rem 2rem;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+
+.matchboard-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+.matchboard-table th {
+  text-align: left;
+  padding: 0.75rem 0.5rem;
+  color: #4b0082;
+  background-color: #f2f2fd;
+  border-bottom: 1.5px solid #d6c8f0;
+  font-weight: 600;
+  
+  letter-spacing: 0.4px;
+}
+
+
+.matchboard-table td {
+  padding: 0.75rem 0.5rem;
+  border-bottom: 1px solid #eee;
+}
+
+.matchboard-table tr:hover {
+  background-color: #f5f5f5;
+}
+
+.badge-active {
+  background-color: #c8e6c9; /* Pale green */
+  color: #256029;            /* Darker green text */
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.badge-bench {
+  background-color: #ffcccb; /* Pale red */
+  color: #a30000;            /* Deeper red text */
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.no-data-message {
+  text-align: center;
+  font-style: italic;
+  padding: 1rem;
+  color: #888;
+}
+
+/* 🎯 Action Buttons */
+.action-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+.hive-vertical {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.hex-button {
+  width: 120px;
+  height: 55px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: linear-gradient(135deg, #7209b7, #3a0ca3); /* SkillRoute purple-blue */
+  color: #fff;
+  border: none;
+  border-radius: 14px; /* ✨ Rounded square shape */
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(100, 0, 255, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.hex-button:hover { transform: scale(1.08); box-shadow: 0 6px 18px rgba(120, 0, 255, 0.4); background: linear-gradient(135deg, #833ab4, #5a189a); }
+
+.hex-button:hover {
+  transform: scale(1.05);
+  background: linear-gradient(135deg, #833ab4, #5a189a);
+}
+
+
+.hex-button:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 18px rgba(120, 0, 255, 0.4);
+}
+
+
+.hex-button:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 18px rgba(120, 0, 255, 0.4);
+  background: linear-gradient(135deg, #833ab4, #5a189a);
+}
+
+/* Individual button overrides */
+.techhive {
+  background: linear-gradient(135deg, #7209b7, #3a0ca3); /* Purple-themed */
+}
+
+.techhive:hover {
+  background: linear-gradient(135deg, #b5179e, #560bad);
+}
+
+.buzzing {
+  background: linear-gradient(135deg, #3a0ca3, #4361ee); /* Indigo-Dark Blue */
+}
+
+.buzzing:hover {
+  background: linear-gradient(135deg, #4cc9f0, #3f37c9);
+}
+
+.projects {
+  background: linear-gradient(135deg, #7b2cbf, #5f0f99); /* Dark Lavender to Plum */
+}
+
+.projects:hover {
+  background: linear-gradient(135deg, #9d4edd, #3f37c9); /* Vivid Purple to Indigo */
+}
+
+
+.download-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.download-button {
+  margin-top: 1rem;
+  padding: 0.75rem 2rem;
+  background: linear-gradient(to right, #3a0ca3, #4361ee); /* Deep Indigo to Royal Blue */
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(58, 12, 163, 0.2); /* Subtle purple shadow */
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.3s ease;
+}
+
+.download-button:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(to right, #4895ef, #3f37c9); /* Hover – Brighter Blue to Deep Indigo */
+  box-shadow: 0 6px 18px rgba(67, 97, 238, 0.3);
+}
+
+
+

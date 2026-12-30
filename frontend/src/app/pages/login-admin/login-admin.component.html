@@ -1,0 +1,50 @@
+<nav class="login-navbar">
+  <div class="navbar-left">
+    <img src="/logo.png" alt="SkillRoute Logo" class="logo" />
+    <a routerLink="/home" routerLinkActive="active">Home</a>
+  </div>
+</nav>
+
+<div class="login-container">
+  <div class="user-icon-wrapper">
+    <img src="/admin-icon.png" alt="Admin Icon" class="user-icon" />
+  </div>
+
+  <h2>Admin Login</h2>
+
+  <form #loginForm="ngForm" (ngSubmit)="login()" novalidate>
+    <p *ngIf="!loginValid" class="error-msg">Incorrect Credentials</p>
+
+    <mat-form-field appearance="fill">
+      <input
+        matInput
+        name="email"
+        required
+        [(ngModel)]="user.email"
+        placeholder="Email"
+      />
+      <mat-icon matPrefix>email</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <input
+        matInput
+        type="password"
+        name="password"
+        required
+        [(ngModel)]="user.password"
+        placeholder="Password"
+      />
+      <mat-icon matPrefix>lock</mat-icon>
+    </mat-form-field>
+
+    <button
+      type="submit"
+      mat-raised-button
+      color="primary"
+      [disabled]="!loginForm.valid"
+    >
+      Login
+    </button>
+  </form>
+</div>

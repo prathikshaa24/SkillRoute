@@ -1,0 +1,54 @@
+<nav class="login-navbar">
+  <div class="navbar-left">
+    <img src="/logo.png" alt="SkillRoute Logo" class="logo" />
+  </div>
+  <div class="navbar-left">
+    <a routerLink="/home" routerLinkActive="active">Home</a>
+  </div>
+</nav>
+
+
+<div class="login-container">
+  <div class="user-icon-wrapper">
+    <img src="/user-icon.png" alt="User Icon" class="user-icon" />
+  </div>
+  <h2>TechBee Login</h2>
+
+  <form (ngSubmit)="onSubmit()" #loginForm="ngForm" novalidate>
+    <p *ngIf="errorMsg" class="error-msg">{{ errorMsg }}</p>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Email</mat-label>
+      <input
+        matInput
+        name="username"
+        [(ngModel)]="loginData.username"
+        required
+        placeholder="Email"
+      />
+      <mat-icon matPrefix>person</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Password</mat-label>
+      <input
+        matInput
+        type="password"
+        name="password"
+        [(ngModel)]="loginData.password"
+        required
+        placeholder="Password"
+      />
+      <mat-icon matPrefix>lock</mat-icon>
+    </mat-form-field>
+
+    <button
+      mat-raised-button
+      color="primary"
+      type="submit"
+      [disabled]="!loginData.username || !loginData.password"
+    >
+      Login
+    </button>
+  </form>
+</div>

@@ -1,0 +1,26 @@
+<div class="home-container">
+  <div class="branding">
+    <img src="/logo.png" alt="SkillRoute Logo" class="logo" />
+    <h2 class="tagline">Choose your path</h2>
+  </div>
+
+  <h1>Welcome to SkillRoute</h1>
+  <p><b>Select your role to proceed:</b></p>
+
+  <div class="roles">
+    <a class="card" [routerLink]="['/login-admin']">
+      <img src="/admin-icon.png" alt="Admin Icon" class="card-icon" />
+      <h3>Admin</h3>
+    </a>
+
+    <a class="card" [routerLink]="['/login-user']">
+      <img src="/user-icon.png" alt="User Icon" class="card-icon" />
+      <h3>TechBee</h3>
+    </a>
+  </div>
+</div>
+
+<footer class="footer">
+  <p><b>SkillRoute © 2025 | Design Project by Prathikshaa • Powered by learning 🚀</b></p>
+</footer>
+
